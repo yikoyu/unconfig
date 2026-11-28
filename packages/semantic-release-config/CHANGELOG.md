@@ -1,5 +1,11 @@
 # @yikoyu/semantic-release-config
 
+## 0.1.8
+
+### Patch Changes
+
+- [`62403ba`](https://github.com/yikoyu/unconfig/commit/62403ba5a4b5c3d12e929d1f77b156e825a1077f) Thanks [@yikoyu](https://github.com/yikoyu)! - bump @semantic-release/npm and @semantic-release/github plugins
+
 ## 0.1.7
 
 ### Patch Changes

@@ -1,5 +1,11 @@
 # @yikoyu/commitlint-config
 
+## 0.2.6
+
+### Patch Changes
+
+- [`95deb7e`](https://github.com/yikoyu/unconfig/commit/95deb7e4a3b08ebf169f4d595da6c56168dc6185) Thanks [@yikoyu](https://github.com/yikoyu)! - bump @commitlint/* and cz-git/czg to latest patch/minor versions
+
 ## 0.2.5
 
 ### Patch Changes
