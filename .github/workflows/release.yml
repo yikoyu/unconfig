@@ -35,12 +35,13 @@ jobs:
 
       - name: Create Release Pull Request or Publish to npm
         id: changesets
-        uses: changesets/action@v1
+        uses: changesets/action@v2
         with:
-          commit: 'chore(release): :rocket: release package(s)'
-          title: 'chore(release): :rocket: release package(s)'
-          version: pnpm changeset version
-          publish: pnpm changeset publish
+          github-token: ${{ secrets.ACCESS_TOKEN }}
+          commit-message: 'chore(release): :rocket: release package(s)'
+          pr-title: 'chore(release): :rocket: release package(s)'
+          version-script: pnpm changeset version
+          publish-script: pnpm changeset publish
         env:
           GITHUB_TOKEN: ${{ secrets.ACCESS_TOKEN }}
           NPM_CONFIG_REGISTRY: https://registry.npmjs.org/
