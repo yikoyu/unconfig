@@ -47,22 +47,23 @@
     "lint:fixtures": "stylelint --config test/stylelint.config.js \"test/fixtures/**/*.{css,scss,less,vue,html}\""
   },
   "peerDependencies": {
-    "stylelint": "^17.0.0"
+    "stylelint": "^18.0.0"
   },
   "dependencies": {
-    "postcss": "^8.5.23",
-    "postcss-html": "^1.8.1",
-    "postcss-less": "^6.0.0",
+    "postcss": "^8.5.34",
+    "postcss-html": "^2.0.1",
+    "postcss-less": "^8.1.0",
     "postcss-scss": "^4.0.9",
-    "stylelint-config-recess-order": "^7.7.0",
-    "stylelint-config-recommended-vue": "^1.6.1",
-    "stylelint-config-standard": "^40.0.0",
-    "stylelint-config-standard-less": "^4.1.0",
-    "stylelint-config-standard-scss": "^17.0.0"
+    "stylelint-config-recess-order": "^7.10.2",
+    "stylelint-config-recommended-vue": "^2.0.0",
+    "stylelint-config-standard": "^41.1.0",
+    "stylelint-config-standard-less": "^5.0.0",
+    "stylelint-config-standard-scss": "^18.0.0"
   },
   "devDependencies": {
     "@types/postcss-less": "^4.0.7",
-    "stylelint": "^17.14.1",
-    "vitest": "^4.1.10"
+    "stylelint": "^18.1.0",
+    "stylelint-config-html": "^2.0.0",
+    "vitest": "^5.1.2"
   }
 }
