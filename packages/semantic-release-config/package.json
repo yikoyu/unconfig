@@ -1,7 +1,7 @@
 {
   "name": "@yikoyu/semantic-release-config",
   "type": "module",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "private": false,
   "packageManager": "pnpm@12.23.0",
   "description": "yikoyu's semantic-release config",
