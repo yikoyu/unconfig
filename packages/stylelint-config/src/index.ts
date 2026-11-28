@@ -66,8 +66,12 @@ export function yikoyu(userConfig: YikoyuStylelintConfig = {}): Config {
 
   // 合并 @rule 白名单
   const ignoreAtRules = [
-    ...(tailwind ? tailwindAtRules : []),
-    ...(unocss ? unocssAtRules : []),
+    ...(tailwind
+      ? tailwindAtRules
+      : []),
+    ...(unocss
+      ? unocssAtRules
+      : []),
   ]
 
   // SCSS 规则（含 @rule 白名单，同时禁用基础 at-rule-no-unknown）
@@ -75,7 +79,12 @@ export function yikoyu(userConfig: YikoyuStylelintConfig = {}): Config {
     ...scssRules,
     'at-rule-no-unknown': null,
     ...(ignoreAtRules.length > 0
-      ? { 'scss/at-rule-no-unknown': [true, { ignoreAtRules }] }
+      ? {
+          'scss/at-rule-no-unknown': [
+            true,
+            { ignoreAtRules },
+          ],
+        }
       : {}),
   }
 
@@ -107,9 +116,16 @@ export function yikoyu(userConfig: YikoyuStylelintConfig = {}): Config {
         customSyntax: 'postcss-html',
         extends: vueExtends,
         rules: {
-          ...(vueStyle === 'scss' ? scssRulesWithAtRule : {}),
+          ...(vueStyle === 'scss'
+            ? scssRulesWithAtRule
+            : {}),
           ...(vueStyle === 'less' && ignoreAtRules.length > 0
-            ? { 'at-rule-no-unknown': [true, { ignoreAtRules }] }
+            ? {
+                'at-rule-no-unknown': [
+                  true,
+                  { ignoreAtRules },
+                ],
+              }
             : {}),
         },
       },
@@ -131,7 +147,10 @@ export function yikoyu(userConfig: YikoyuStylelintConfig = {}): Config {
         ],
         rules: {
           'at-rule-no-unknown': ignoreAtRules.length > 0
-            ? [true, { ignoreAtRules }]
+            ? [
+                true,
+                { ignoreAtRules },
+              ]
             : null,
         },
       },
@@ -144,7 +163,12 @@ export function yikoyu(userConfig: YikoyuStylelintConfig = {}): Config {
     rules: {
       // --- @rule 白名单 (UnoCSS / Tailwind) ---
       ...(ignoreAtRules.length > 0
-        ? { 'at-rule-no-unknown': [true, { ignoreAtRules }] }
+        ? {
+            'at-rule-no-unknown': [
+              true,
+              { ignoreAtRules },
+            ],
+          }
         : {}),
 
       // --- 基础规则优化 ---
@@ -179,63 +203,91 @@ export function yikoyu(userConfig: YikoyuStylelintConfig = {}): Config {
       // --- UniApp & 小程序适配 ---
       // 允许 rpx 单位
       'unit-no-unknown': uniapp
-        ? [true, { ignoreUnits: ['rpx'] }]
+        ? [
+            true,
+            {
+              ignoreUnits: ['rpx'],
+            },
+          ]
         : true,
       // 允许小程序特有标签
       'selector-type-no-unknown': uniapp
-        ? [true, {
-            ignoreTypes: [
-              'page',
-              'view',
-              'text',
-              'image',
-              'scroll-view',
-              'swiper',
-              'swiper-item',
-              'navigator',
-              'button',
-              'radio',
-              'checkbox',
-              'label',
-              'form',
-              'picker',
-              'picker-view',
-              'editor',
-              'live-pusher',
-              'map',
-              'movable-view',
-              'cover-view',
-              'rich-text',
-              'icon',
-              'progress',
-              'video',
-              'camera',
-            ],
-          }]
+        ? [
+            true,
+            {
+              ignoreTypes: [
+                'page',
+                'view',
+                'text',
+                'image',
+                'scroll-view',
+                'swiper',
+                'swiper-item',
+                'navigator',
+                'button',
+                'radio',
+                'checkbox',
+                'label',
+                'form',
+                'picker',
+                'picker-view',
+                'editor',
+                'live-pusher',
+                'map',
+                'movable-view',
+                'cover-view',
+                'rich-text',
+                'icon',
+                'progress',
+                'video',
+                'camera',
+              ],
+            },
+          ]
         : true,
 
       // --- CSS 函数兼容 ---
-      'function-no-unknown': [true, {
-        ignoreFunctions: ['v-bind', 'env', 'constant'],
-      }],
+      'function-no-unknown': [
+        true,
+        {
+          ignoreFunctions: ['v-bind', 'env', 'constant'],
+        },
+      ],
 
       // --- Vue3 深度选择器适配 ---
-      'selector-pseudo-element-no-unknown': [true, {
-        ignorePseudoElements: ['v-deep', 'v-global', 'v-slotted', '::v-deep', '::v-global'],
-      }],
-      'selector-pseudo-class-no-unknown': [true, {
-        ignorePseudoClasses: ['global', 'deep', 'export', 'root'],
-      }],
-
-      // --- 声明值校验优化 ---
-      'declaration-property-value-no-unknown': [true, {
-        ignoreProperties: {
-          '/.+/': [
-            /v-bind\(.+\)/,
-            ...(uniapp ? [/(\d+(\.\d+)?rpx)/] : []),
+      'selector-pseudo-element-no-unknown': [
+        true,
+        {
+          ignorePseudoElements: [
+            'v-deep',
+            'v-global',
+            'v-slotted',
+            '::v-deep',
+            '::v-global',
           ],
         },
-      }],
+      ],
+      'selector-pseudo-class-no-unknown': [
+        true,
+        {
+          ignorePseudoClasses: ['global', 'deep', 'export', 'root'],
+        },
+      ],
+
+      // --- 声明值校验优化 ---
+      'declaration-property-value-no-unknown': [
+        true,
+        {
+          ignoreProperties: {
+            '/.+/': [
+              /v-bind\(.+\)/,
+              ...(uniapp
+                ? [/(\d+(\.\d+)?rpx)/]
+                : []),
+            ],
+          },
+        },
+      ],
     },
     ignoreFiles: [
       '**/node_modules/**',

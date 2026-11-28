@@ -20,10 +20,16 @@ const scopeComplete = gitStatus
  */
 export function yikoyu(userConfig: Partial<UserConfig> = {}): UserConfig {
   const config: UserConfig = {
-    ignores: [(commit: string) => commit.includes('init')],
+    ignores: [
+      (commit: string) => commit.includes('init'),
+    ],
     extends: ['@commitlint/config-conventional'],
     rules: {
-      'type-enum': [2, 'always', typeList.map(k => k.value)],
+      'type-enum': [
+        2,
+        'always',
+        typeList.map(k => k.value),
+      ],
     },
     prompt: {
       /** @use `pnpm commit :f` */
@@ -41,7 +47,9 @@ export function yikoyu(userConfig: Partial<UserConfig> = {}): UserConfig {
       /** 设置 Emoji 字符 的 位于头部位置 */
       emojiAlign: 'center',
       /** 设置 选择范围 中 为空选项(empty) 和 自定义选项(custom) 的 位置 */
-      customScopesAlign: !scopeComplete ? 'top' : 'bottom',
+      customScopesAlign: !scopeComplete
+        ? 'top'
+        : 'bottom',
       /** 如果 defaultScope 与 scopes 选择范围列表项中的 value 相匹配就会进行星标置顶操作 */
       defaultScope: scopeComplete,
       /** 自定义选择issue前缀 */

@@ -10,10 +10,16 @@ export function mergeOptions<T>(ovr: boolean | T, defaultOpts: T): T | null {
   if (!ovr)
     return null
 
-  if (typeof ovr === 'boolean')
-    return ovr ? { ...defaultOpts } : null
+  if (typeof ovr === 'boolean') {
+    return ovr
+      ? { ...defaultOpts }
+      : null
+  }
 
-  return { ...ovr, ...defaultOpts }
+  return {
+    ...ovr,
+    ...defaultOpts,
+  }
 }
 
 /**
