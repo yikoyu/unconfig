@@ -1,5 +1,11 @@
 # @yikoyu/stylelint-config
 
+## 0.2.1
+
+### Patch Changes
+
+- [`be62448`](https://github.com/yikoyu/unconfig/commit/be62448403dfc38081dafa95dc5ff62db759baed) Thanks [@yikoyu](https://github.com/yikoyu)! - republish the stylelint 18 upgrade as 0.2.1, avoiding the stale 0.2.0 published from an unmerged branch
+
 ## 0.2.0
 
 ### Minor Changes
