@@ -62,7 +62,7 @@
   },
   "devDependencies": {
     "@types/postcss-less": "^4.0.7",
-    "stylelint": "^18.1.0",
+    "stylelint": "^18.3.0",
     "stylelint-config-html": "^2.0.0",
     "vitest": "^5.1.2"
   }
